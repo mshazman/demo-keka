@@ -1,0 +1,51 @@
+You are building the core of a small incident-alerting service, similar in spirit to PagerDuty.
+Monitored services emit alerts. Your service ingests each alert, records it as an incident, and
+- depending on severity - notifies the on-call person. For the most severe alerts, "notify" means placing an automated phone call through an external telephony provider (we will use a mocked Exotel-style API).
+Build a small HTTP Service around this.
+1.1 Severity → notification rules
+• CRITICAL → place a phone call via the Exotel mock to the on-call number for that service, with the alert message as the spoken text.
+• WARNING → no phone call. Record the incident with notification status SKIPPED (reason: severity below threshold).
+• INFO → record the incident only. No notification.
+1.2 Seed / configuration data (you may hardcode this)
+A static map of serviceld → on-call phone number. You do not need an API to manage this.
+"svc-payments":
+"svc-checkout":
+"+919900112233",
++919900445566",
+"svc-search":
+"+919900778899"
+}
+1.3 APs to implement
+(a) Ingest an alert
+POST /alert - accepts an alert, creates an incident, applies the notification rules above, and returns the created incident.
+Request body:
+"serviceld":
+"svc-payments",
+"severity":
+"CRITICAL"
+"title":
+// INFO | WARNING | CRITICAL
+"Payment gateway timeout"
+"description": "p99 latency › 5s for 3 minutes",
+"dedupKey":
+"timestamp":
+
+
+Alerting Service
+
+
+ - Service will raise the incident
+ -> Identify the on-call person for the service
+ ->  Based on the secrice take the action
+
+ Model
+
+ Incident
+     "serviceld":
+     "svc-payments",
+     "severity":
+     "CRITICAL"
+     "title":
+
+
+  -> Raised/Alerted/Resolved
